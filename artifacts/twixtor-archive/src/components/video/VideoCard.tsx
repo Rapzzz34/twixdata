@@ -1,10 +1,10 @@
 import { Video } from "@workspace/api-client-react";
 import { Link } from "wouter";
-import { Bookmark } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Lottie from "lottie-react";
 import likeAnim from "@assets/lottieflow-ecommerce-14-14-000000-easey_1781367392935.json";
 import pinAnim from "@assets/lottieflow-ecommerce-14-15-000000-easey_1781367393012.json";
+import { GlareHover } from "@/components/ui/glare-hover";
 
 interface VideoCardProps {
   video: Video;
@@ -12,7 +12,18 @@ interface VideoCardProps {
 
 export function VideoCard({ video }: VideoCardProps) {
   return (
-    <Link href={`/videos/${video.id}`} className="group relative aspect-[9/16] overflow-hidden rounded-xl glass-panel block border-white/5 hover:border-primary/50 transition-all hover:neon-glow-purple duration-300">
+    <GlareHover
+      color="#a855f7"
+      opacity={0.18}
+      angle={-40}
+      size={220}
+      duration={700}
+      playOnce
+      background="transparent"
+      className="w-full rounded-xl"
+      width="100%"
+    >
+    <Link href={`/videos/${video.id}`} className="group relative aspect-[9/16] overflow-hidden rounded-xl glass-panel block border-white/5 hover:border-primary/50 transition-all hover:neon-glow-purple duration-300 w-full">
       {video.thumbnailUrl ? (
         <img src={video.thumbnailUrl} alt={video.title} className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" />
       ) : (
@@ -71,5 +82,6 @@ export function VideoCard({ video }: VideoCardProps) {
         </div>
       </div>
     </Link>
+    </GlareHover>
   );
 }

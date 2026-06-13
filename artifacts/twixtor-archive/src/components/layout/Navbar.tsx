@@ -1,10 +1,12 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/contexts/AuthContext";
-import { LogOut, User, LayoutDashboard, Home, Film, Users } from "lucide-react";
+import { LogOut, User, LayoutDashboard, Home, Film, Users, Heart } from "lucide-react";
 import Dock from "@/components/Dock";
 import BubbleMenu from "@/components/BubbleMenu";
 import Lottie from "lottie-react";
 import searchAnim from "@assets/lottieflow-search-02-000000-easey_1781367392237.json";
+import { useState } from "react";
+import { DonationModal } from "@/components/DonationModal";
 
 function SearchIcon({ active }: { active: boolean }) {
   return (
@@ -20,6 +22,7 @@ function SearchIcon({ active }: { active: boolean }) {
 export function Navbar() {
   const [location, setLocation] = useLocation();
   const { user, logout } = useAuth();
+  const [donationOpen, setDonationOpen] = useState(false);
 
   const navLinks = [
     { href: "/",       label: "Home"   },
@@ -94,6 +97,11 @@ export function Navbar() {
       onClick: () => setLocation("/search"),
       hoverStyles: { bgColor: "rgba(74,222,128,0.2)", textColor: "#4ade80" },
     },
+    {
+      label: "❤️ Support",
+      onClick: () => setDonationOpen(true),
+      hoverStyles: { bgColor: "rgba(236,72,153,0.2)", textColor: "#f472b6" },
+    },
     ...(user
       ? [
           {
@@ -151,6 +159,14 @@ export function Navbar() {
 
           {/* Right side — desktop auth */}
           <div className="ml-auto flex items-center gap-1.5">
+            {/* Support Us button */}
+            <button
+              onClick={() => setDonationOpen(true)}
+              className="hidden sm:flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg transition-all border border-pink-500/30 text-pink-400 hover:bg-pink-500/10 hover:border-pink-400/50 hover:text-pink-300"
+            >
+              <Heart className="h-3 w-3 fill-pink-400" />
+              Support
+            </button>
             {user ? (
               <>
                 {user.role === "admin" && (
@@ -230,6 +246,9 @@ export function Navbar() {
           distance={120}
         />
       </div>
+
+      {/* Donation Modal */}
+      <DonationModal open={donationOpen} onClose={() => setDonationOpen(false)} />
     </>
   );
 }
