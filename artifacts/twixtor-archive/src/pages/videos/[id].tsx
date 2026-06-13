@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { VideoCard } from "@/components/video/VideoCard";
 import { useAuth } from "@/contexts/AuthContext";
 import { Link, useParams, useLocation } from "wouter";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ArrowLeft, Heart, Bookmark, Download, Copy, Play, MessageCircle, Trash2, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -26,6 +26,8 @@ export default function VideoDetail() {
   const [downloadStep, setDownloadStep] = useState<"tiktok" | "code">("tiktok");
   const [codeInput, setCodeInput] = useState("");
   const [commentText, setCommentText] = useState("");
+  const [videoAspect, setVideoAspect] = useState<number | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const { data: video, isLoading } = useGetVideo(id, { query: { enabled: !!id, queryKey: getGetVideoQueryKey(id) } });
   const { data: comments } = useListComments({ videoId: id }, { query: { enabled: !!id, queryKey: getListCommentsQueryKey({ videoId: id }) } });
@@ -134,10 +136,34 @@ export default function VideoDetail() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-5">
-            {/* Player */}
-            <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black">
+            {/* Player — adapts to actual video aspect ratio */}
+            <div
+              className="relative rounded-2xl overflow-hidden border border-white/10 bg-black flex items-center justify-center"
+              style={
+                videoAspect !== null
+                  ? {
+                      aspectRatio: String(videoAspect),
+                      maxHeight: "85vh",
+                      width: videoAspect < 1 ? "min(100%, calc(85vh * " + videoAspect + "))" : "100%",
+                      margin: "0 auto",
+                    }
+                  : { aspectRatio: "9/16", maxHeight: "85vh", width: "min(100%, calc(85vh * 9 / 16))", margin: "0 auto" }
+              }
+            >
               {video.videoUrl ? (
-                <video src={video.videoUrl} controls poster={video.thumbnailUrl ?? undefined} className="w-full h-full object-contain" />
+                <video
+                  ref={videoRef}
+                  src={video.videoUrl}
+                  controls
+                  poster={video.thumbnailUrl ?? undefined}
+                  className="w-full h-full object-contain"
+                  onLoadedMetadata={(e) => {
+                    const v = e.currentTarget;
+                    if (v.videoWidth && v.videoHeight) {
+                      setVideoAspect(v.videoWidth / v.videoHeight);
+                    }
+                  }}
+                />
               ) : video.thumbnailUrl ? (
                 <div className="relative w-full h-full">
                   <img src={video.thumbnailUrl} alt={video.title} className="w-full h-full object-cover" />
