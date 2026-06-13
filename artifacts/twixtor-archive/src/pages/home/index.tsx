@@ -56,16 +56,16 @@ export default function Home() {
 
             {/* Left col: title + stats */}
             <div className="flex-1 min-w-0">
-              <h1 className="font-black text-white tracking-tight leading-none mb-1"
-                  style={{ fontSize: "clamp(2.2rem, 10vw, 5rem)" }}>
+              <h1 className="font-brand text-white leading-none mb-1"
+                  style={{ fontSize: "clamp(2.2rem, 10vw, 5rem)", letterSpacing: "0.06em" }}>
                 TWIXTOR
               </h1>
-              <div className="font-light text-white/25 mb-3"
-                   style={{ fontSize: "clamp(0.55rem, 2vw, 1.25rem)", letterSpacing: "0.5em" }}>
-                ARCHIVE
+              <div className="font-accent text-white/30 mb-3"
+                   style={{ fontSize: "clamp(0.8rem, 2.5vw, 1.4rem)", letterSpacing: "0.3em" }}>
+                Archive
               </div>
-              <p className="text-white/35 leading-relaxed"
-                 style={{ fontSize: "clamp(10px, 2.5vw, 13px)", maxWidth: "min(180px, 45vw)" }}>
+              <p className="font-heyam text-white/40 leading-relaxed"
+                 style={{ fontSize: "clamp(11px, 2.8vw, 15px)", maxWidth: "min(200px, 50vw)" }}>
                 KDrama twixtor clips, slow motion edits, dan video solo artist
               </p>
 
@@ -178,7 +178,7 @@ export default function Home() {
         {hasDomeGallery && (
           <section className="mb-12">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-base font-semibold text-white">Drama Collection</h2>
+              <h2 className="font-heading text-base font-semibold text-white">Drama Collection</h2>
               <Link href="/dramas" className="text-xs text-white/40 hover:text-white transition-colors">Lihat semua →</Link>
             </div>
             <div className="rounded-2xl overflow-hidden border border-white/8" style={{ height: "340px" }}>
@@ -204,7 +204,7 @@ export default function Home() {
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <Music className="h-3.5 w-3.5 text-white/40" />
-                <h2 className="text-base font-semibold text-white">Solo Artists</h2>
+                <h2 className="font-heading text-base font-semibold text-white">Solo Artists</h2>
               </div>
               <Link href="/actors?tab=solo" className="text-xs text-white/40 hover:text-white transition-colors">Lihat semua →</Link>
             </div>
@@ -228,7 +228,7 @@ export default function Home() {
         {/* ── Browse by Category ── */}
         <section className="mb-12">
           <div className="flex items-center justify-between mb-5">
-            <h2 className="text-base font-semibold text-white">Browse by Category</h2>
+            <h2 className="font-heading text-base font-semibold text-white">Browse by Category</h2>
             <Link href="/dramas" className="text-xs text-white/40 hover:text-white transition-colors">Lihat semua →</Link>
           </div>
           <div className="grid grid-cols-3 md:grid-cols-6 gap-4 md:gap-6">
@@ -253,7 +253,7 @@ export default function Home() {
         {videoItems.length > 0 && (
           <section className="mb-10">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-semibold text-white">Recent Clips</h2>
+              <h2 className="font-heading text-base font-semibold text-white">Recent Clips</h2>
               <Link href="/videos" className="text-xs text-white/40 hover:text-white transition-colors">See all →</Link>
             </div>
             <div className="flex justify-start overflow-visible">
@@ -274,7 +274,7 @@ export default function Home() {
         {(data?.popularVideos?.length ?? 0) > 0 && (
           <section className="mb-10">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-semibold text-white">Popular Clips</h2>
+              <h2 className="font-heading text-base font-semibold text-white">Popular Clips</h2>
               <Link href="/videos" className="text-xs text-white/40 hover:text-white transition-colors">See all →</Link>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">

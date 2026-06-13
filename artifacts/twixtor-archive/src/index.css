@@ -336,3 +336,49 @@ body::before {
 }
 
 .neon-pulse { animation: neon-pulse 3s ease-in-out infinite; }
+
+/* ══════════════════════════════════════════════════════════════
+   Custom Fonts
+   ══════════════════════════════════════════════════════════════ */
+
+/* SF Distant Galaxy — futuristic brand / logo font */
+@font-face {
+  font-family: 'SFDistantGalaxy';
+  src: url('/fonts/SFDistantGalaxy.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Gozaru Demo — anime/kdrama inspired heading font */
+@font-face {
+  font-family: 'Gozaru';
+  src: url('/fonts/GozaruDemo.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Angelia Beauty — elegant script for decorative accents */
+@font-face {
+  font-family: 'AngeliaBeauty';
+  src: url('/fonts/AngeliaBeauty.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Heyam — elegant secondary accent */
+@font-face {
+  font-family: 'Heyam';
+  src: url('/fonts/Heyam.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Utility classes */
+.font-brand   { font-family: 'SFDistantGalaxy', sans-serif; }
+.font-heading { font-family: 'Gozaru', 'Inter', sans-serif; letter-spacing: 0.02em; }
+.font-accent  { font-family: 'AngeliaBeauty', cursive; }
+.font-heyam   { font-family: 'Heyam', cursive; }

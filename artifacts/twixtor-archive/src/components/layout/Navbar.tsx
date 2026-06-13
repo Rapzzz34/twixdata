@@ -127,10 +127,10 @@ export function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 flex-shrink-0 group">
             <div className="flex flex-col leading-none">
-              <span className="text-[13px] font-black tracking-[0.18em] text-white group-hover:text-white/90 transition-colors">
+              <span className="font-brand text-[15px] tracking-[0.12em] text-white group-hover:text-white/90 transition-colors">
                 TWIXTOR
               </span>
-              <span className="text-[7px] tracking-[0.5em] text-white/20 -mt-0.5">ARCHIVE</span>
+              <span className="font-accent text-[9px] tracking-[0.35em] text-white/30 -mt-0.5">Archive</span>
             </div>
           </Link>
 
