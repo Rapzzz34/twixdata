@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { useEffect, useState } from "react";
 import { BgmPlayer } from "@/components/BgmPlayer";
+import { AdOverlay } from "@/components/AdOverlay";
 
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
@@ -41,6 +42,41 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+interface AdData {
+  id: number;
+  type: "image" | "video";
+  mediaUrl: string;
+  title?: string | null;
+  description?: string | null;
+  durationSeconds?: number | null;
+  linkUrl?: string | null;
+}
+
+function AdManager() {
+  const [ad, setAd] = useState<AdData | null>(null);
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/ads/active")
+      .then((r) => r.json())
+      .then((data: AdData | null) => {
+        if (!data) return;
+        const key = `ad_seen_${data.id}`;
+        if (sessionStorage.getItem(key)) return;
+        setAd(data);
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleClose = () => {
+    if (ad) sessionStorage.setItem(`ad_seen_${ad.id}`, "1");
+    setDismissed(true);
+  };
+
+  if (!ad || dismissed) return null;
+  return <AdOverlay ad={ad} onClose={handleClose} />;
+}
 
 function BgmManager() {
   const [bgmUrl, setBgmUrl] = useState("");
@@ -112,6 +148,7 @@ function App() {
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <Router />
           </WouterRouter>
+          <AdManager />
           <BgmManager />
           <Toaster />
         </AuthProvider>

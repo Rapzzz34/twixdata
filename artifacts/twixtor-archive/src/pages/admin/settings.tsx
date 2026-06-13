@@ -4,15 +4,23 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Link, useLocation } from "wouter";
 import { FileUploader } from "@/components/FileUploader";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Settings2, Music, Save, ToggleLeft, ToggleRight } from "lucide-react";
+import { ArrowLeft, Settings2, Music, Save, ToggleLeft, ToggleRight, Heart, QrCode, Wallet } from "lucide-react";
 
 export default function AdminSettings() {
   const { user, isLoading: authLoading } = useAuth();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+
   const [bgmUrl, setBgmUrl] = useState("");
   const [bgmEnabled, setBgmEnabled] = useState(false);
+
+  const [danaNumber, setDanaNumber] = useState("");
+  const [gopayNumber, setGopayNumber] = useState("");
+  const [saweriaUrl, setSaweriaUrl] = useState("");
+  const [donationQrUrl, setDonationQrUrl] = useState("");
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -27,14 +35,14 @@ export default function AdminSettings() {
   useEffect(() => {
     const load = async () => {
       try {
-        const [bgmRes, enabledRes] = await Promise.all([
-          fetch("/api/settings/bgm_url"),
-          fetch("/api/settings/bgm_enabled"),
-        ]);
-        const bgmData = await bgmRes.json();
-        const enabledData = await enabledRes.json();
-        if (bgmData?.value) setBgmUrl(bgmData.value);
-        if (enabledData?.value) setBgmEnabled(enabledData.value === "true");
+        const keys = ["bgm_url", "bgm_enabled", "dana_number", "gopay_number", "saweria_url", "donation_qr_url"];
+        const results = await Promise.all(keys.map((k) => fetch(`/api/settings/${k}`).then((r) => r.json())));
+        if (results[0]?.value) setBgmUrl(results[0].value);
+        if (results[1]?.value) setBgmEnabled(results[1].value === "true");
+        if (results[2]?.value) setDanaNumber(results[2].value);
+        if (results[3]?.value) setGopayNumber(results[3].value);
+        if (results[4]?.value) setSaweriaUrl(results[4].value);
+        if (results[5]?.value) setDonationQrUrl(results[5].value);
       } finally {
         setLoading(false);
       }
@@ -56,6 +64,10 @@ export default function AdminSettings() {
       await Promise.all([
         saveSetting("bgm_url", bgmUrl),
         saveSetting("bgm_enabled", String(bgmEnabled)),
+        saveSetting("dana_number", danaNumber),
+        saveSetting("gopay_number", gopayNumber),
+        saveSetting("saweria_url", saweriaUrl),
+        saveSetting("donation_qr_url", donationQrUrl),
       ]);
       toast({ title: "Pengaturan disimpan!" });
       window.dispatchEvent(new Event("settings-updated"));
@@ -71,18 +83,20 @@ export default function AdminSettings() {
       <Navbar />
       <main className="container mx-auto px-4 md:px-6 py-8 max-w-2xl">
         <div className="flex items-center gap-3 mb-8">
-          <Link href="/admin" className="text-white/40 hover:text-white transition-colors"><ArrowLeft className="h-5 w-5" /></Link>
+          <Link href="/admin" className="text-white/40 hover:text-white transition-colors">
+            <ArrowLeft className="h-5 w-5" />
+          </Link>
           <Settings2 className="h-6 w-6 text-white/60" />
           <h1 className="text-2xl font-bold text-white">Pengaturan Web</h1>
         </div>
 
         {loading ? (
           <div className="space-y-4">
-            {[1,2,3].map(i => <div key={i} className="h-20 rounded-xl bg-white/5 animate-pulse" />)}
+            {[1, 2, 3].map((i) => <div key={i} className="h-20 rounded-xl bg-white/5 animate-pulse" />)}
           </div>
         ) : (
           <div className="space-y-5">
-            {/* BGM Section */}
+            {/* ── BGM Section ── */}
             <div className="glass-panel rounded-2xl p-6 border border-white/8">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-10 h-10 rounded-xl bg-white/8 flex items-center justify-center">
@@ -127,9 +141,7 @@ export default function AdminSettings() {
                     toMp3
                     onUpload={(url) => setBgmUrl(url)}
                   />
-                  {bgmUrl && (
-                    <p className="text-[10px] text-white/25 break-all">{bgmUrl}</p>
-                  )}
+                  {bgmUrl && <p className="text-[10px] text-white/25 break-all">{bgmUrl}</p>}
                 </div>
 
                 {bgmUrl && (
@@ -141,9 +153,95 @@ export default function AdminSettings() {
               </div>
             </div>
 
-            <Button type="button" onClick={handleSave} disabled={saving} className="w-full bg-white hover:bg-white/90 text-black font-semibold h-11">
+            {/* ── Donation Settings ── */}
+            <div className="glass-panel rounded-2xl p-6 border border-white/8">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-10 h-10 rounded-xl bg-pink-500/15 flex items-center justify-center">
+                  <Heart className="h-5 w-5 text-pink-400" />
+                </div>
+                <div>
+                  <h2 className="font-semibold text-white">Pengaturan Donasi</h2>
+                  <p className="text-xs text-white/40">Nomor payment dan link untuk modal Support Us</p>
+                </div>
+              </div>
+
+              <div className="space-y-5">
+                {/* DANA */}
+                <div className="space-y-1.5">
+                  <label className="text-xs text-white/50 flex items-center gap-1.5">
+                    <span className="text-base">💙</span> Nomor DANA
+                  </label>
+                  <Input
+                    value={danaNumber}
+                    onChange={(e) => setDanaNumber(e.target.value)}
+                    placeholder="08xxxxxxxxxx"
+                    className="bg-white/5 border-white/10 text-white h-10 text-sm font-mono"
+                  />
+                </div>
+
+                {/* GoPay */}
+                <div className="space-y-1.5">
+                  <label className="text-xs text-white/50 flex items-center gap-1.5">
+                    <span className="text-base">💚</span> Nomor GoPay
+                  </label>
+                  <Input
+                    value={gopayNumber}
+                    onChange={(e) => setGopayNumber(e.target.value)}
+                    placeholder="08xxxxxxxxxx"
+                    className="bg-white/5 border-white/10 text-white h-10 text-sm font-mono"
+                  />
+                </div>
+
+                {/* Saweria */}
+                <div className="space-y-1.5">
+                  <label className="text-xs text-white/50 flex items-center gap-1.5">
+                    <Wallet className="h-3.5 w-3.5" /> Link Saweria
+                  </label>
+                  <Input
+                    value={saweriaUrl}
+                    onChange={(e) => setSaweriaUrl(e.target.value)}
+                    placeholder="https://saweria.co/username"
+                    className="bg-white/5 border-white/10 text-white h-10 text-sm"
+                  />
+                </div>
+
+                {/* QR Code */}
+                <div className="space-y-2">
+                  <label className="text-xs text-white/50 flex items-center gap-1.5">
+                    <QrCode className="h-3.5 w-3.5" /> Foto QR QRIS (dari galeri)
+                  </label>
+                  <FileUploader
+                    accept="image/*"
+                    label="Upload Foto QR"
+                    currentUrl={donationQrUrl}
+                    previewType="image"
+                    onUpload={(url) => setDonationQrUrl(url)}
+                  />
+                  {donationQrUrl && (
+                    <div className="flex items-center gap-3 mt-2">
+                      <img
+                        src={donationQrUrl}
+                        alt="QR Preview"
+                        className="w-24 h-24 object-contain rounded-xl border border-white/10 bg-white p-1"
+                      />
+                      <div>
+                        <p className="text-xs text-white/50">Preview QR saat ini</p>
+                        <p className="text-[10px] text-white/25 break-all mt-1">{donationQrUrl}</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <Button
+              type="button"
+              onClick={handleSave}
+              disabled={saving}
+              className="w-full bg-white hover:bg-white/90 text-black font-semibold h-11"
+            >
               <Save className="h-4 w-4 mr-2" />
-              {saving ? "Menyimpan..." : "Simpan Pengaturan"}
+              {saving ? "Menyimpan..." : "Simpan Semua Pengaturan"}
             </Button>
           </div>
         )}
