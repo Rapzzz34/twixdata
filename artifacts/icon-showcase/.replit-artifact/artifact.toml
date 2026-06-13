@@ -1,5 +1,5 @@
 kind = "web"
-previewPath = "/"
+previewPath = "/icons"
 title = "Lottie Icon Showcase"
 version = "1.0.0"
 id = "artifacts/icon-showcase"
@@ -11,7 +11,7 @@ version = "1.0.0"
 
 [[services]]
 name = "web"
-paths = [ "/" ]
+paths = [ "/icons" ]
 localPort = 26185
 
 [services.development]
@@ -28,4 +28,4 @@ to = "/index.html"
 
 [services.env]
 PORT = "26185"
-BASE_PATH = "/"
+BASE_PATH = "/icons"
