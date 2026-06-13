@@ -56,7 +56,7 @@ export default function AdminDashboard() {
             <Shield className="h-4 w-4 text-white/50" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-white leading-tight">Admin Panel</h1>
+            <h1 className="font-miner text-base text-white leading-tight">Admin Panel</h1>
             <p className="text-[11px] text-white/30">Halo, {user?.username}</p>
           </div>
         </div>

@@ -43,7 +43,7 @@ export default function Requests() {
       <Navbar />
       <main className="container mx-auto px-4 md:px-6 py-8 max-w-3xl">
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-bold text-white">Content Requests</h1>
+          <h1 className="font-brand text-3xl tracking-[0.06em] text-white">Content Requests</h1>
           <Button onClick={() => setShowForm(!showForm)} className="bg-primary hover:bg-primary/90 text-black font-semibold">
             <Plus className="h-4 w-4 mr-2" />
             Request Clip
@@ -52,7 +52,7 @@ export default function Requests() {
 
         {showForm && (
           <div className="glass-panel rounded-2xl p-5 border border-white/10 mb-6 space-y-3">
-            <h2 className="text-lg font-semibold text-white">New Request</h2>
+            <h2 className="font-heading text-lg text-white">New Request</h2>
             <Input
               value={title}
               onChange={(e) => setTitle(e.target.value)}

@@ -37,7 +37,7 @@ export default function Search() {
       <Navbar />
       <main className="container mx-auto px-4 md:px-6 py-8 max-w-4xl">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold tracking-tight text-white mb-1">Cari</h1>
+          <h1 className="font-brand text-3xl tracking-[0.06em] text-white mb-1">Cari</h1>
           <p className="text-sm text-white/35">Temukan drama, aktor, atau video favorit kamu</p>
         </div>
 
@@ -63,7 +63,7 @@ export default function Search() {
           <div className="space-y-10">
             {data.dramas && data.dramas.length > 0 && (
               <section>
-                <h2 className="text-base font-semibold mb-4 text-white/60 uppercase tracking-widest">Dramas</h2>
+                <h2 className="font-heading text-base mb-4 text-white/60 uppercase tracking-widest">Dramas</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   {data.dramas.map((drama) => (
                     <Link
@@ -89,7 +89,7 @@ export default function Search() {
 
             {data.actors && data.actors.length > 0 && (
               <section>
-                <h2 className="text-base font-semibold mb-4 text-white/60 uppercase tracking-widest">Aktor & Artis</h2>
+                <h2 className="font-heading text-base mb-4 text-white/60 uppercase tracking-widest">Aktor & Artis</h2>
                 <div className="grid grid-cols-3 md:grid-cols-6 gap-4">
                   {data.actors.map((actor) => (
                     <Link

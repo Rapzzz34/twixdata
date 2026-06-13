@@ -18,7 +18,7 @@ export default function Actors() {
     <div className="min-h-screen bg-background text-foreground pb-24 md:pb-0">
       <Navbar />
       <main className="container mx-auto px-4 md:px-6 py-8">
-        <h1 className="text-3xl font-bold tracking-tight text-white mb-6">
+        <h1 className="font-brand text-3xl tracking-[0.06em] text-white mb-6">
           {tab === "drama" ? "Drama Actors" : "Solo Artists"}
         </h1>
 

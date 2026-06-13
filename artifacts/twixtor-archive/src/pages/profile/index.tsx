@@ -139,7 +139,7 @@ export default function Profile() {
           </div>
 
           <div className="text-center md:text-left relative z-10 flex-1">
-            <h1 className="text-3xl font-bold text-white mb-2 neon-text-purple">{user.username}</h1>
+            <h1 className="font-heyam text-3xl text-white mb-2 neon-text-purple">{user.username}</h1>
 
             {/* Bio */}
             <div className="mb-3">
@@ -232,7 +232,7 @@ export default function Profile() {
 
         {/* Team ProfileCards */}
         <div className="mb-6">
-          <h2 className="text-lg font-bold text-white/80 tracking-widest uppercase text-center mb-2">
+          <h2 className="font-heading text-lg text-white/80 tracking-widest uppercase text-center mb-2">
             Tim
           </h2>
 

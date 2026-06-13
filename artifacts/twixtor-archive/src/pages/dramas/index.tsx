@@ -32,7 +32,7 @@ export default function Dramas() {
       <Navbar />
       <main className="container mx-auto px-4 md:px-6 py-8">
         <div className="mb-7">
-          <h1 className="text-3xl font-bold tracking-tight text-white mb-1">{heading}</h1>
+          <h1 className="font-brand text-3xl tracking-[0.06em] text-white mb-1">{heading}</h1>
           {category && (
             <p className="text-sm text-white/35">
               Menampilkan drama kategori <span className="text-white/60">{CATEGORY_LABELS[category] ?? category}</span>
@@ -97,7 +97,7 @@ export default function Dramas() {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-4">
-                  <h3 className="font-bold text-base text-white line-clamp-2 leading-tight">{drama.name}</h3>
+                  <h3 className="font-heading text-base text-white line-clamp-2 leading-tight">{drama.name}</h3>
                   <p className="text-xs text-white/60 mt-1">{CATEGORY_LABELS[drama.category] ?? drama.category}</p>
                 </div>
               </Link>

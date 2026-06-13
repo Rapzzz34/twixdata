@@ -90,7 +90,7 @@ export default function DramaDetail() {
                   </span>
                 )}
               </div>
-              <h1 className="text-2xl md:text-4xl font-bold text-white mb-3">{drama.name}</h1>
+              <h1 className="font-heading text-2xl md:text-4xl text-white mb-3">{drama.name}</h1>
               {drama.description && (
                 <p className="text-white/60 text-sm md:text-base leading-relaxed line-clamp-3">{drama.description}</p>
               )}
@@ -102,7 +102,7 @@ export default function DramaDetail() {
         {/* Cast section */}
         {actors.length > 0 && (
           <section className="mb-10">
-            <h2 className="text-xl font-semibold text-white mb-4">Cast</h2>
+            <h2 className="font-heading text-xl text-white mb-4">Cast</h2>
             <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
               {actors.map((actor) => (
                 <Link key={actor.id} href={`/actors/${actor.id}`} className="group flex-shrink-0 flex flex-col items-center gap-2 w-20">
@@ -122,7 +122,7 @@ export default function DramaDetail() {
         {/* All drama clips */}
         {dramaVideos.length > 0 && (
           <section className="mb-10">
-            <h2 className="text-xl font-semibold text-white mb-4">Semua Clips ({drama.videoCount})</h2>
+            <h2 className="font-heading text-xl text-white mb-4">Semua Clips ({drama.videoCount})</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {dramaVideos.map((video) => (
                 <VideoCard key={video.id} video={video as any} />
@@ -134,7 +134,7 @@ export default function DramaDetail() {
         {/* Actor video tabs — show actor-specific clips */}
         {actors.length > 0 && (
           <section>
-            <h2 className="text-xl font-semibold text-white mb-4">Clips per Aktor</h2>
+            <h2 className="font-heading text-xl text-white mb-4">Clips per Aktor</h2>
 
             {/* Actor tabs */}
             <div className="flex gap-2 overflow-x-auto pb-2 mb-6 scrollbar-hide">

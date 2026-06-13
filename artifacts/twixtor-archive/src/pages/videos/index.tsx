@@ -14,7 +14,7 @@ export default function Videos() {
       <main className="container mx-auto px-4 md:px-6 py-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-white">Browse Videos</h1>
+            <h1 className="font-brand text-3xl tracking-[0.06em] text-white">Browse Videos</h1>
             {search && <p className="text-sm text-white/35 mt-1">Hasil pencarian untuk "<span className="text-white/60">{search}</span>"</p>}
           </div>
           <div className="w-full md:w-72">

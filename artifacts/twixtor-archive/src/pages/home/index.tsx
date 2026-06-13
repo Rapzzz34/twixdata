@@ -241,7 +241,7 @@ export default function Home() {
                 <div className="flex items-center justify-center" style={{ height: 90 }}>
                   <Folder color={cat.color} size={0.95} />
                 </div>
-                <span className="text-[11px] font-semibold text-white/60 group-hover:text-white transition-colors">
+                <span className="font-bouncy text-[11px] text-white/60 group-hover:text-white transition-colors">
                   {cat.label}
                 </span>
               </button>

@@ -85,7 +85,7 @@ export default function ActorDetail() {
               }
             </div>
             <div className="flex-1 min-w-0">
-              <h1 className="text-2xl md:text-4xl font-bold text-white mb-2">{actor.name}</h1>
+              <h1 className="font-heading text-2xl md:text-4xl text-white mb-2">{actor.name}</h1>
 
               <div className="flex items-center gap-4 mb-3">
                 <span className="text-white/50 text-sm">{actor.videoCount} clips</span>
@@ -126,7 +126,7 @@ export default function ActorDetail() {
         </div>
 
         <section>
-          <h2 className="text-xl font-semibold text-white mb-4">Clips</h2>
+          <h2 className="font-heading text-xl text-white mb-4">Clips</h2>
           {actor.videos && actor.videos.length > 0 ? (
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {actor.videos.map((video) => (

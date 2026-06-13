@@ -47,7 +47,7 @@ export default function Login() {
 
       {/* Logo */}
       <Link href="/" className="mb-8 text-center relative z-10">
-        <div className="text-3xl font-black tracking-[0.2em] text-white">TWIXTOR</div>
+        <div className="font-brand text-3xl tracking-[0.12em] text-white">TWIXTOR</div>
         <div className="text-[10px] tracking-[0.5em] text-white/30 mt-0.5">ARCHIVE</div>
       </Link>
 
@@ -57,7 +57,7 @@ export default function Login() {
             <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
             <div className="text-center mb-6">
-              <h1 className="text-xl font-bold text-white mb-1">Selamat Datang</h1>
+              <h1 className="font-candy text-2xl text-white mb-1">Selamat Datang</h1>
               <p className="text-white/40 text-sm">Masuk ke akun kamu</p>
             </div>
 

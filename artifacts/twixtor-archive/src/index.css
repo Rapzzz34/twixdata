@@ -377,8 +377,38 @@ body::before {
   font-display: swap;
 }
 
+/* Minecrafter — pixel/tech for badges and admin labels */
+@font-face {
+  font-family: 'Minecrafter';
+  src: url('/fonts/Minecrafter.Reg.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bouncy Black — playful rounded for category tags */
+@font-face {
+  font-family: 'Bouncy';
+  src: url('/fonts/Bouncy-Black-PERSONAL_USE_ONLY.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Candy Planet — cute bubbly for auth/welcome headings */
+@font-face {
+  font-family: 'CandyPlanet';
+  src: url('/fonts/CandyPlanet.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Utility classes */
 .font-brand   { font-family: 'SFDistantGalaxy', sans-serif; }
 .font-heading { font-family: 'Gozaru', 'Inter', sans-serif; letter-spacing: 0.02em; }
 .font-accent  { font-family: 'AngeliaBeauty', cursive; }
 .font-heyam   { font-family: 'Heyam', cursive; }
+.font-miner   { font-family: 'Minecrafter', monospace; letter-spacing: 0.05em; }
+.font-bouncy  { font-family: 'Bouncy', sans-serif; }
+.font-candy   { font-family: 'CandyPlanet', cursive; }

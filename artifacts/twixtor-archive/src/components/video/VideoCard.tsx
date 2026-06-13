@@ -71,7 +71,7 @@ export function VideoCard({ video }: VideoCardProps) {
 
       <div className="absolute bottom-0 left-0 right-0 p-3">
         <div className="flex gap-1 mb-1.5">
-          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${video.type === 'slomo' ? 'bg-white text-black' : 'bg-white/10 text-white/55 border border-white/10'}`}>
+          <span className={`font-miner text-[9px] px-1.5 py-0.5 rounded ${video.type === 'slomo' ? 'bg-white text-black' : 'bg-white/10 text-white/55 border border-white/10'}`}>
             {video.type === 'slomo' ? 'SLOMO' : 'NORMAL'}
           </span>
         </div>
