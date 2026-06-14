@@ -16,6 +16,7 @@ import adsRouter from "./ads";
 import settingsRouter from "./settings";
 import followsRouter from "./follows";
 import usersRouter from "./users";
+import feedbackRouter from "./feedback";
 
 const router: IRouter = Router();
 
@@ -36,5 +37,6 @@ router.use(adsRouter);
 router.use(settingsRouter);
 router.use(followsRouter);
 router.use(usersRouter);
+router.use(feedbackRouter);
 
 export default router;

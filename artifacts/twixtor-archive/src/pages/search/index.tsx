@@ -1,7 +1,7 @@
 import { useGetSearchSuggestions, getGetSearchSuggestionsQueryKey } from "@workspace/api-client-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { useState } from "react";
-import { Input } from "@/components/ui/input";
+import GlowingSearchBar from "@/components/ui/animated-glowing-search-bar";
 import { Link } from "wouter";
 
 function WifiLoader() {
@@ -42,12 +42,10 @@ export default function Search() {
         </div>
 
         <div className="mb-10">
-          <Input
-            autoFocus
+          <GlowingSearchBar
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={setQuery}
             placeholder="Cari drama, aktor, atau video..."
-            className="h-12 text-base bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:ring-white/20 rounded-xl"
           />
         </div>
 

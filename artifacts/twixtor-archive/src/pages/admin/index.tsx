@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLocation } from "wouter";
 import { useEffect } from "react";
-import { Users, Film, Star, Download, Play, Shield, Megaphone, Settings2, Key } from "lucide-react";
+import { Users, Film, Star, Download, Play, Shield, Megaphone, Settings2, Key, MessageCircle } from "lucide-react";
 import AnimatedList from "@/components/AnimatedList";
 
 export default function AdminDashboard() {
@@ -33,8 +33,9 @@ export default function AdminDashboard() {
     { label: "Actors",       icon: <Users size={16} />,    action: () => setLocation("/admin/actors") },
     { label: "Users",        icon: <Shield size={16} />,   action: () => setLocation("/admin/users") },
     { label: "Access Codes", icon: <Key size={16} />,      action: () => setLocation("/admin/codes") },
-    { label: "Iklan",        icon: <Megaphone size={16} />,action: () => setLocation("/admin/ads") },
-    { label: "Settings",     icon: <Settings2 size={16} />,action: () => setLocation("/admin/settings") },
+    { label: "Iklan",        icon: <Megaphone size={16} />,    action: () => setLocation("/admin/ads") },
+    { label: "Pesan User",   icon: <MessageCircle size={16} />,action: () => setLocation("/admin/feedback") },
+    { label: "Settings",     icon: <Settings2 size={16} />,    action: () => setLocation("/admin/settings") },
   ];
 
   const listItems = mgmtItems.map(item => (

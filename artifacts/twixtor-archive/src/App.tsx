@@ -33,6 +33,8 @@ import AdminUsers from "@/pages/admin/users";
 import AdminCodes from "@/pages/admin/codes";
 import AdminAds from "@/pages/admin/ads";
 import AdminSettings from "@/pages/admin/settings";
+import AdminFeedback from "@/pages/admin/feedback";
+import { FeedbackButton } from "@/components/FeedbackButton";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -135,6 +137,7 @@ function Router() {
       <Route path="/admin/codes" component={AdminCodes} />
       <Route path="/admin/ads" component={AdminAds} />
       <Route path="/admin/settings" component={AdminSettings} />
+      <Route path="/admin/feedback" component={AdminFeedback} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -147,6 +150,7 @@ function App() {
         <AuthProvider>
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <Router />
+            <FeedbackButton />
           </WouterRouter>
           <AdManager />
           <BgmManager />
