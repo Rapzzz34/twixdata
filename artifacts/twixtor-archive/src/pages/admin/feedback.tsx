@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLocation } from "wouter";
-import { MessageCircle, CheckCircle2, Eye, Clock, Image as ImageIcon } from "lucide-react";
+import { MessageCircle, CheckCircle2, Eye, Clock, Volume2, Film } from "lucide-react";
 
 interface FeedbackItem {
   id: number;
@@ -105,16 +105,40 @@ export default function AdminFeedback() {
                   </span>
                 </div>
 
-                <p className="text-sm text-white/70 leading-relaxed mb-3 pl-9">{item.message}</p>
-
-                {item.imageUrl && (
-                  <div className="pl-9 mb-3">
-                    <button onClick={() => setSelectedImage(item.imageUrl)}
-                      className="rounded-xl overflow-hidden border border-white/10 hover:border-white/25 transition-colors max-w-[200px]">
-                      <img src={item.imageUrl} alt="attachment" className="w-full object-cover max-h-40" />
-                    </button>
-                  </div>
+                {item.message && (
+                  <p className="text-sm text-white/70 leading-relaxed mb-3 pl-9">{item.message}</p>
                 )}
+
+                {item.imageUrl && (() => {
+                  const url = item.imageUrl;
+                  const ext = url.split("?")[0].split(".").pop()?.toLowerCase() ?? "";
+                  const isAudio = ["webm", "ogg", "m4a", "mp3", "wav"].includes(ext) ||
+                    url.includes("audio");
+                  const isVideo = ["mp4", "mov", "webm", "mkv", "avi"].includes(ext) && !isAudio;
+                  const isImage = !isAudio && !isVideo;
+
+                  return (
+                    <div className="pl-9 mb-3">
+                      {isImage && (
+                        <button onClick={() => setSelectedImage(url)}
+                          className="rounded-xl overflow-hidden border border-white/10 hover:border-white/25 transition-colors max-w-[200px]">
+                          <img src={url} alt="attachment" className="w-full object-cover max-h-40" />
+                        </button>
+                      )}
+                      {isVideo && (
+                        <div className="rounded-xl overflow-hidden border border-white/10 max-w-[280px]">
+                          <video src={url} controls className="w-full max-h-48 object-cover bg-black" />
+                        </div>
+                      )}
+                      {isAudio && (
+                        <div className="flex items-center gap-2 bg-white/5 rounded-xl px-3 py-2 max-w-[280px]">
+                          <Volume2 className="h-4 w-4 text-white/30 flex-shrink-0" />
+                          <audio src={url} controls className="flex-1 h-8" style={{ filter: "invert(0.7)" }} />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 <div className="flex items-center gap-2 pl-9">
                   {item.status !== "read" && (

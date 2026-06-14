@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import Lottie, { type LottieRefCurrentProps } from "lottie-react";
 import musicAnim from "@assets/lottieflow-multimedia-8-8-000000-easey_1781367392571.json";
 import muteAnim from "@assets/lottieflow-multimedia-8-9-000000-easey_1781367392639.json";
@@ -94,15 +95,16 @@ export function BgmPlayer({ src }: BgmPlayerProps) {
   return (
     <>
       <audio ref={audioRef} src={src} preload="none" />
-      <div
-        className="fixed bottom-6 right-6 z-[500] flex items-center gap-2 transition-all duration-500"
-        style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(20px)" }}
+      <motion.div
+        drag
+        dragMomentum={false}
+        dragElastic={0}
+        className="fixed bottom-6 right-6 z-[500] touch-none select-none transition-opacity duration-500"
+        style={{ opacity: visible ? 1 : 0, y: visible ? 0 : 20, cursor: "grab" }}
+        whileDrag={{ cursor: "grabbing", scale: 1.02 }}
       >
         <div className="glass-panel-strong rounded-full px-3 py-2 flex items-center gap-2 border border-white/10">
-          {/* Music note icon */}
           <LottieIcon anim={musicAnim} size={14} playing={playing} />
-
-          {/* Mute / Unmute */}
           <button
             onClick={toggleMute}
             className="hover:opacity-100 transition-opacity flex items-center"
@@ -110,8 +112,6 @@ export function BgmPlayer({ src }: BgmPlayerProps) {
           >
             <LottieIcon anim={muted ? muteAnim : volAnim} size={18} playing />
           </button>
-
-          {/* Play / Pause */}
           <button
             onClick={toggle}
             className={`w-6 h-6 rounded-full flex items-center justify-center transition-all ${
@@ -122,7 +122,7 @@ export function BgmPlayer({ src }: BgmPlayerProps) {
             <LottieIcon anim={playStopAnim} size={14} playing={playing} />
           </button>
         </div>
-      </div>
+      </motion.div>
     </>
   );
 }

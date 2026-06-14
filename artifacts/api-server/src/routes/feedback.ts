@@ -3,10 +3,43 @@ import { db, userFeedbackTable } from "@workspace/db";
 import { desc, eq } from "drizzle-orm";
 import { requireAuth, optionalAuth } from "../middlewares/auth";
 import { z } from "zod";
+import multer from "multer";
+import path from "path";
+import fs from "fs";
+import { randomUUID } from "crypto";
+
+const UPLOADS_DIR = path.resolve(process.cwd(), "../../uploads");
+if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
+    filename: (_req, file, cb) => {
+      let ext = path.extname(file.originalname || "");
+      if (!ext) {
+        if (file.mimetype.startsWith("audio/webm")) ext = ".webm";
+        else if (file.mimetype.startsWith("audio/ogg")) ext = ".ogg";
+        else if (file.mimetype.startsWith("audio/")) ext = ".m4a";
+        else if (file.mimetype.startsWith("image/")) ext = "." + file.mimetype.split("/")[1];
+        else if (file.mimetype.startsWith("video/")) ext = "." + file.mimetype.split("/")[1];
+        else ext = ".bin";
+      }
+      cb(null, `${randomUUID()}${ext}`);
+    },
+  }),
+  limits: { fileSize: 100 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    if (file.mimetype.startsWith("image/") || file.mimetype.startsWith("video/") || file.mimetype.startsWith("audio/")) {
+      cb(null, true);
+    } else {
+      cb(new Error("Only image, video, and audio files are allowed"));
+    }
+  },
+});
 
 const CreateFeedbackBody = z.object({
-  message: z.string().min(1).max(2000),
-  imageUrl: z.string().url().optional(),
+  message: z.string().min(0).max(2000).default(""),
+  attachmentUrl: z.string().url().optional(),
 });
 
 const UpdateStatusBody = z.object({
@@ -15,6 +48,14 @@ const UpdateStatusBody = z.object({
 
 const router: IRouter = Router();
 
+router.post("/feedback/upload", optionalAuth, upload.single("file"), (req, res): void => {
+  if (!req.file) {
+    res.status(400).json({ error: "No file uploaded" });
+    return;
+  }
+  res.json({ url: `/api/uploads/${req.file.filename}`, mimetype: req.file.mimetype });
+});
+
 router.post("/feedback", optionalAuth, async (req, res): Promise<void> => {
   const parsed = CreateFeedbackBody.safeParse(req.body);
   if (!parsed.success) {
@@ -22,11 +63,17 @@ router.post("/feedback", optionalAuth, async (req, res): Promise<void> => {
     return;
   }
 
+  const { message, attachmentUrl } = parsed.data;
+  if (!message && !attachmentUrl) {
+    res.status(400).json({ error: "Message or attachment required" });
+    return;
+  }
+
   const [row] = await db.insert(userFeedbackTable).values({
     userId: req.user?.id ?? null,
     username: req.user?.username ?? null,
-    message: parsed.data.message,
-    imageUrl: parsed.data.imageUrl ?? null,
+    message: message || "",
+    imageUrl: attachmentUrl ?? null,
   }).returning();
 
   res.status(201).json({ id: row.id, status: row.status, createdAt: row.createdAt.toISOString() });
@@ -37,10 +84,7 @@ router.get("/admin/feedback", requireAuth, async (req, res): Promise<void> => {
     res.status(403).json({ error: "Forbidden" });
     return;
   }
-
-  const rows = await db.select().from(userFeedbackTable)
-    .orderBy(desc(userFeedbackTable.createdAt));
-
+  const rows = await db.select().from(userFeedbackTable).orderBy(desc(userFeedbackTable.createdAt));
   res.json(rows.map(r => ({
     id: r.id,
     userId: r.userId,
@@ -57,14 +101,12 @@ router.put("/admin/feedback/:id/status", requireAuth, async (req, res): Promise<
     res.status(403).json({ error: "Forbidden" });
     return;
   }
-
   const id = Number(req.params.id);
   const parsed = UpdateStatusBody.safeParse(req.body);
   if (!parsed.success || isNaN(id)) {
     res.status(400).json({ error: "Invalid input" });
     return;
   }
-
   await db.update(userFeedbackTable).set({ status: parsed.data.status }).where(eq(userFeedbackTable.id, id));
   res.json({ success: true });
 });
