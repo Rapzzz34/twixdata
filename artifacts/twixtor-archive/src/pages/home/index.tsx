@@ -1,6 +1,7 @@
 import { useGetHome } from "@workspace/api-client-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { VideoCard } from "@/components/video/VideoCard";
+import { HandWrittenTitle } from "@/components/ui/hand-writing-text";
 import { Link, useLocation } from "wouter";
 import { Film, Users, Play, Music } from "lucide-react";
 import Folder from "@/components/Folder";
@@ -51,93 +52,76 @@ export default function Home() {
       <main className="container mx-auto px-4 md:px-6 py-6 md:py-8">
 
         {/* ── Hero ── */}
-        <div className="mb-10 pt-1">
-          <div className="flex items-start justify-between gap-3">
+        <div className="mb-6">
+          {/* Animated hand-writing title */}
+          <HandWrittenTitle title="TWIXTOR" subtitle="Archive" />
 
-            {/* Left col: title + stats */}
-            <div className="flex-1 min-w-0">
-              <h1 className="font-brand text-white leading-none mb-1"
-                  style={{ fontSize: "clamp(2.2rem, 10vw, 5rem)", letterSpacing: "0.06em" }}>
-                TWIXTOR
-              </h1>
-              <div className="font-accent text-white/30 mb-3"
-                   style={{ fontSize: "clamp(0.8rem, 2.5vw, 1.4rem)", letterSpacing: "0.3em" }}>
-                Archive
-              </div>
-              <p className="font-heyam text-white/40 leading-relaxed"
-                 style={{ fontSize: "clamp(11px, 2.8vw, 15px)", maxWidth: "min(200px, 50vw)" }}>
-                KDrama twixtor clips, slow motion edits, dan video solo artist
-              </p>
+          {/* Stats + CardSwap row */}
+          <div className="flex items-center justify-between gap-3 -mt-2">
 
-              {/* Stats wrapped in BorderGlow */}
-              {stats && (
-                <div className="mt-4" style={{ maxWidth: "min(200px, 55vw)" }}>
-                  <BorderGlow
-                    glowColor="270 60 70"
-                    backgroundColor="transparent"
-                    borderRadius={14}
-                    glowRadius={20}
-                    glowIntensity={0.9}
-                    edgeSensitivity={22}
-                    coneSpread={30}
-                    colors={['#c084fc', '#f472b6', '#38bdf8']}
-                    animated={true}
-                  >
-                    <div className="px-3 py-2.5 flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2">
-                        <Film className="h-3 w-3 text-white/30 flex-shrink-0" />
-                        <Counter
-                          value={stats.totalDramas}
-                          places={[100, 10, 1]}
-                          fontSize={15}
-                          padding={2}
-                          gap={1}
-                          textColor="rgba(255,255,255,0.9)"
-                          fontWeight={800}
-                          gradientFrom="transparent"
-                        />
-                        <span className="text-[10px] text-white/25 uppercase tracking-wider">Dramas</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Users className="h-3 w-3 text-white/30 flex-shrink-0" />
-                        <Counter
-                          value={stats.totalActors}
-                          places={[100, 10, 1]}
-                          fontSize={15}
-                          padding={2}
-                          gap={1}
-                          textColor="rgba(255,255,255,0.9)"
-                          fontWeight={800}
-                          gradientFrom="transparent"
-                        />
-                        <span className="text-[10px] text-white/25 uppercase tracking-wider">Aktor</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Play className="h-3 w-3 text-white/30 flex-shrink-0" />
-                        <Counter
-                          value={stats.totalVideos}
-                          places={[100, 10, 1]}
-                          fontSize={15}
-                          padding={2}
-                          gap={1}
-                          textColor="rgba(255,255,255,0.9)"
-                          fontWeight={800}
-                          gradientFrom="transparent"
-                        />
-                        <span className="text-[10px] text-white/25 uppercase tracking-wider">Clips</span>
-                      </div>
-                    </div>
-                  </BorderGlow>
-                </div>
-              )}
-            </div>
-
-            {/* Right col: CardSwap in a fixed-size container so it never overflows */}
-            {featuredDramas.length >= 2 && (
-              <div
-                className="flex-shrink-0"
-                style={{ width: 112, height: 158, position: "relative" }}
+            {/* Stats */}
+            {stats && (
+              <BorderGlow
+                glowColor="270 60 70"
+                backgroundColor="transparent"
+                borderRadius={14}
+                glowRadius={20}
+                glowIntensity={0.9}
+                edgeSensitivity={22}
+                coneSpread={30}
+                colors={['#c084fc', '#f472b6', '#38bdf8']}
+                animated={true}
               >
+                <div className="px-3 py-2.5 flex flex-col gap-1.5">
+                  <div className="flex items-center gap-2">
+                    <Film className="h-3 w-3 text-white/30 flex-shrink-0" />
+                    <Counter
+                      value={stats.totalDramas}
+                      places={[100, 10, 1]}
+                      fontSize={15}
+                      padding={2}
+                      gap={1}
+                      textColor="rgba(255,255,255,0.9)"
+                      fontWeight={800}
+                      gradientFrom="transparent"
+                    />
+                    <span className="text-[10px] text-white/25 uppercase tracking-wider">Dramas</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Users className="h-3 w-3 text-white/30 flex-shrink-0" />
+                    <Counter
+                      value={stats.totalActors}
+                      places={[100, 10, 1]}
+                      fontSize={15}
+                      padding={2}
+                      gap={1}
+                      textColor="rgba(255,255,255,0.9)"
+                      fontWeight={800}
+                      gradientFrom="transparent"
+                    />
+                    <span className="text-[10px] text-white/25 uppercase tracking-wider">Aktor</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Play className="h-3 w-3 text-white/30 flex-shrink-0" />
+                    <Counter
+                      value={stats.totalVideos}
+                      places={[100, 10, 1]}
+                      fontSize={15}
+                      padding={2}
+                      gap={1}
+                      textColor="rgba(255,255,255,0.9)"
+                      fontWeight={800}
+                      gradientFrom="transparent"
+                    />
+                    <span className="text-[10px] text-white/25 uppercase tracking-wider">Clips</span>
+                  </div>
+                </div>
+              </BorderGlow>
+            )}
+
+            {/* CardSwap poster stack */}
+            {featuredDramas.length >= 2 && (
+              <div className="flex-shrink-0" style={{ width: 112, height: 158, position: "relative" }}>
                 <CardSwap
                   width={100}
                   height={140}
